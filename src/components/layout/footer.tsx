@@ -32,7 +32,7 @@ export default function Footer() {
                             <path id="paper-plane-path" d="M0,50 C50,20 100,80 150,50" fill="none" stroke="none"/>
                         </defs>
                         <path d="M175 45 L195 50 L175 55 L175 51 L160 50 L175 49 Z" fill="#2563eb" transform="rotate(-15 177.5 50)"/>
-                        <path d="M0,50 C40,30 80,70 120,50 C140,40, 160,45 170,48" stroke="white" stroke-width="1" fill="none" stroke-dasharray="4 4" />
+                        <path d="M0,50 C40,30 80,70 120,50 C140,40, 160,45 170,48" stroke="white" strokeWidth="1" fill="none" strokeDasharray="4 4" />
                     </svg>
                  </div>
             </div>
