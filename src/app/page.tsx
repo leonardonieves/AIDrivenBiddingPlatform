@@ -27,8 +27,8 @@ const HeroSection = () => {
             </Button>
           </div>
           <div className="relative">
-            <div className="absolute -top-10 -right-10 w-72 h-72 bg-blue-200/50 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-            <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-indigo-200/50 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div className="absolute -top-10 -right-10 w-72 h-72 bg-blue-200/50 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob hidden md:block"></div>
+            <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-indigo-200/50 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000 hidden md:block"></div>
             {heroImage && (
               <div className="relative z-10 p-4">
                  <Image
