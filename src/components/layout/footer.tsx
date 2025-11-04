@@ -1,54 +1,80 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Mail, Phone, Send } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-background border-t">
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-sm">
-          <div className="col-span-2 md:col-span-1">
-             <h3 className="font-bold text-lg font-headline text-primary">ProAI</h3>
-          </div>
-          <div className="space-y-4">
-            <h3 className="font-semibold text-foreground">Product</h3>
-            <ul className="space-y-3">
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Features</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Pricing</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Case studies</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Reviews</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Updates</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-4">
-            <h3 className="font-semibold text-foreground">Company</h3>
-            <ul className="space-y-3">
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">About</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Contact us</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Careers</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Culture</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Blog</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-4">
-            <h3 className="font-semibold text-foreground">Support</h3>
-            <ul className="space-y-3">
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Getting started</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Help center</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Server status</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Report a bug</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Chat support</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-4">
-            <h3 className="font-semibold text-foreground">Legal</h3>
-            <ul className="space-y-3">
-               <li><Link href="#" className="text-muted-foreground hover:text-foreground">Privacy Policy</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-foreground">Terms of Service</Link></li>
-            </ul>
-          </div>
+    <footer className="bg-[#0b3c7c] text-white">
+      <div className="container mx-auto px-4 pt-16 pb-8">
+        <div className="relative grid md:grid-cols-2 gap-12 items-center border-b border-white/20 pb-12">
+            <div>
+                <h2 className="text-4xl font-bold font-headline">Ready to scale your bidding?</h2>
+                <p className="mt-4 text-lg text-white/80">
+                    Our Bidding Strategists are ready to design a solution for your high-volume process.
+                    Enter your work email below to start the conversation.
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-4">
+                    <Input 
+                        type="email" 
+                        placeholder="Introduce your work email" 
+                        className="bg-white text-gray-900 placeholder-gray-500 border-none flex-grow"
+                    />
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                        Request a Demo
+                    </Button>
+                </div>
+            </div>
+            <div className="hidden md:block">
+                 <div className="absolute right-0 top-1/2 -translate-y-1/2">
+                    <svg width="200" height="100" viewBox="0 0 200 100" className="overflow-visible">
+                        <defs>
+                            <path id="paper-plane-path" d="M0,50 C50,20 100,80 150,50" fill="none" stroke="none"/>
+                        </defs>
+                        <path d="M175 45 L195 50 L175 55 L175 51 L160 50 L175 49 Z" fill="#2563eb" transform="rotate(-15 177.5 50)"/>
+                        <path d="M0,50 C40,30 80,70 120,50 C140,40, 160,45 170,48" stroke="white" stroke-width="1" fill="none" stroke-dasharray="4 4" />
+                    </svg>
+                 </div>
+            </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t text-sm text-muted-foreground flex justify-between items-center">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm pt-12 pb-8">
+            <div className="space-y-4">
+                <h3 className="font-bold text-lg font-headline text-white">ProAI</h3>
+                <ul className="space-y-3">
+                <li><Link href="#" className="text-white/80 hover:text-white">Start Trial</Link></li>
+                <li><Link href="#" className="text-white/80 hover:text-white">Features</Link></li>
+                <li><Link href="#" className="text-white/80 hover:text-white">Pricing</Link></li>
+                </ul>
+            </div>
+            <div className="space-y-4">
+                <h3 className="font-semibold text-white invisible">Legal</h3>
+                <ul className="space-y-3 md:pt-10">
+                <li><Link href="#" className="text-white/80 hover:text-white">Privacy Policy</Link></li>
+                <li><Link href="#" className="text-white/80 hover:text-white">Terms of Service</Link></li>
+                <li><Link href="#" className="text-white/80 hover:text-white">Cookies</Link></li>
+                </ul>
+            </div>
+            <div className="col-span-2 md:col-span-1 md:col-start-4 space-y-4">
+                <h3 className="font-semibold text-white">Support</h3>
+                <ul className="space-y-3">
+                    <li>
+                        <a href="mailto:support@proai.com" className="flex items-center gap-2 text-white/80 hover:text-white">
+                            <Mail className="h-4 w-4" />
+                            support@proai.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+17861234567" className="flex items-center gap-2 text-white/80 hover:text-white">
+                            <Phone className="h-4 w-4" />
+                            +1 (786) 123-4567
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div className="mt-8 text-sm text-white/60 text-center">
           <p>&copy; {new Date().getFullYear()} ProAI. All rights reserved.</p>
         </div>
       </div>
