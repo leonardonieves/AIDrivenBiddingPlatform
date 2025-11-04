@@ -1,11 +1,12 @@
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { FileText, Sparkles, Lock } from 'lucide-react';
+import { FileText, Sparkles, Lock, Check } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const HeroSection = () => {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
@@ -103,6 +104,115 @@ const AiPoweredWinningSection = () => {
   );
 };
 
+const PricingSection = () => {
+  const plans = [
+    {
+      name: 'Trial',
+      price: 'Free',
+      period: '14 days',
+      features: [
+        '5 RFP Responses',
+        'Basic AI Matching',
+        'Email Support',
+        'Standard Security',
+      ],
+      isPopular: false,
+    },
+    {
+      name: 'Basic',
+      price: '$499',
+      period: 'per month',
+      features: [
+        '25 RFP Responses/mo',
+        'AI-Powered Matching',
+        'Priority Email Support',
+        'AES-256 Encryption',
+        '2 Team Members',
+      ],
+      isPopular: false,
+    },
+    {
+      name: 'Professional',
+      price: '$1,499',
+      period: 'per month',
+      features: [
+        'Unlimited RFP Responses',
+        'Advanced AI Analytics',
+        '24/7 Priority Support',
+        'Enterprise Security',
+        '10 Team Members',
+      ],
+      isPopular: true,
+    },
+    {
+      name: 'Enterprise',
+      price: '$2,999',
+      period: 'per month',
+      features: [
+        'Everything in Professional',
+        'Dedicated Account Manager',
+        'Custom Integrations',
+        'SLA Guarantee',
+        'Unlimited Team Members',
+      ],
+      isPopular: false,
+    },
+  ];
+
+  return (
+    <section className="py-16 md:py-24 bg-white dark:bg-gray-900">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12 max-w-3xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold font-headline">Simple Plans. Real-World Results.</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Choose the plan optimized for your proposal volume and team size.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+          {plans.map((plan) => (
+            <Card
+              key={plan.name}
+              className={cn(
+                'flex flex-col h-full rounded-2xl shadow-lg transition-transform transform hover:-translate-y-2',
+                plan.isPopular ? 'border-primary border-2 relative' : 'border-gray-200'
+              )}
+            >
+              {plan.isPopular && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold">
+                  Most Popular
+                </div>
+              )}
+              <CardHeader className="pt-10">
+                <CardTitle className="text-2xl font-bold">{plan.name}</CardTitle>
+                <div className="flex items-baseline gap-2">
+                    <span className="text-5xl font-extrabold tracking-tight">{plan.price}</span>
+                    {plan.period && <span className="text-muted-foreground">{plan.period}</span>}
+                </div>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <ul className="space-y-4">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-3">
+                      <Check className="w-5 h-5 text-green-500" />
+                      <span className="text-muted-foreground">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+              <div className="p-6 pt-0">
+                 <Button size="lg" className="w-full" variant={plan.isPopular ? 'default' : 'outline'}>
+                    Get Started
+                  </Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -110,6 +220,7 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <AiPoweredWinningSection />
+        <PricingSection />
       </main>
       <Footer />
     </div>
