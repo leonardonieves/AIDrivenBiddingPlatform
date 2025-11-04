@@ -29,7 +29,7 @@ export default function Footer() {
                  <div className="absolute right-0 top-1/2 -translate-y-1/2">
                     <svg width="200" height="100" viewBox="0 0 200 100" className="overflow-visible">
                         <defs>
-                            <path id="paper-plane-path" d="M0,50 C50,20 100,80 150,50" fill="none" stroke="none"/>
+                            <path id="paper-plane-path" d="M0,50 C50,20 100,80 150,50" fill="none" />
                         </defs>
                         <path d="M175 45 L195 50 L175 55 L175 51 L160 50 L175 49 Z" fill="#2563eb" transform="rotate(-15 177.5 50)"/>
                         <path d="M0,50 C30,20 50,20 70,50 C90,80 110,80 130,50 C140,40, 160,45 170,48" stroke="white" strokeWidth="1" fill="none" strokeDasharray="4 4" />
@@ -48,15 +48,15 @@ export default function Footer() {
                 </ul>
             </div>
             <div className="space-y-4">
-                <h3 className="font-semibold text-white invisible">Legal</h3>
-                <ul className="space-y-3 md:pt-10">
+                <h3 className="font-bold text-lg font-headline text-white">Legal</h3>
+                <ul className="space-y-3">
                 <li><Link href="#" className="text-white/80 hover:text-white">Privacy Policy</Link></li>
                 <li><Link href="#" className="text-white/80 hover:text-white">Terms of Service</Link></li>
                 <li><Link href="#" className="text-white/80 hover:text-white">Cookies</Link></li>
                 </ul>
             </div>
             <div className="col-span-2 md:col-span-1 md:col-start-4 space-y-4">
-                <h3 className="font-semibold text-white">Support</h3>
+                <h3 className="font-bold text-lg font-headline text-white">Support</h3>
                 <ul className="space-y-3">
                     <li>
                         <a href="mailto:support@proai.com" className="flex items-center gap-2 text-white/80 hover:text-white">
@@ -74,7 +74,7 @@ export default function Footer() {
             </div>
         </div>
 
-        <div className="mt-8 text-sm text-white/60 text-center">
+        <div className="mt-8 text-sm text-white/60 text-left">
           <p>&copy; {new Date().getFullYear()} ProAI. All rights reserved.</p>
         </div>
       </div>
