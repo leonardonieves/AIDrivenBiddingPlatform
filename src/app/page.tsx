@@ -28,7 +28,7 @@ const HeroSection = () => {
           Find and Win Tenders with Ease
         </h1>
         <p className="mt-4 text-lg md:text-xl max-w-2xl drop-shadow-md">
-          TenderFlow streamlines the entire procurement lifecycle, from discovery to submission, empowering you to secure your next big contract.
+          ProAI streamlines the entire procurement lifecycle, from discovery to submission, empowering you to secure your next big contract.
         </p>
         <Button asChild size="lg" className="mt-8 bg-primary hover:bg-primary/90 text-primary-foreground">
           <Link href="/dashboard">Explore Tenders</Link>
@@ -66,7 +66,7 @@ const FeaturesSection = () => {
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline">Why Choose TenderFlow?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-headline">Why Choose ProAI?</h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
             We provide the tools and insights you need to stay ahead of the competition.
           </p>
@@ -75,7 +75,7 @@ const FeaturesSection = () => {
           {features.map((feature, index) => (
             <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300">
               <CardHeader>
-                <div className="mx-auto bg-accent/30 rounded-full p-4 w-fit">
+                <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit">
                   {feature.icon}
                 </div>
                 <CardTitle className="pt-4 font-headline">{feature.title}</CardTitle>

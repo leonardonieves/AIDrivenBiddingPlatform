@@ -20,7 +20,7 @@ export function AuthModal() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline">Login / Sign Up</Button>
+        <Button variant="outline">Login</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] bg-card">
         <Tabs defaultValue="login" className="w-full">
@@ -41,7 +41,7 @@ export function AuthModal() {
             <DialogHeader className="text-left">
               <DialogTitle className="font-headline">Create an Account</DialogTitle>
               <DialogDescription>
-                Join TenderFlow to find and win new opportunities.
+                Join ProAI to find and win new opportunities.
               </DialogDescription>
             </DialogHeader>
             <SignUpForm />

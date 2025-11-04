@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'TenderFlow',
+  title: 'ProAI',
   description: 'Streamlining the tender process from discovery to submission.',
 };
 
