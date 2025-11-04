@@ -3,7 +3,7 @@ import Footer from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Award, Briefcase, Search, Target } from 'lucide-react';
+import { FileText, Sparkles, Lock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -48,58 +48,60 @@ const HeroSection = () => {
   );
 };
 
-const FeaturesSection = () => {
+const AiPoweredWinningSection = () => {
   const features = [
     {
-      icon: <Search className="w-10 h-10 text-primary" />,
-      title: 'Advanced Search',
-      description: 'Quickly find relevant tenders with our powerful and intuitive search filters.',
+      icon: <FileText className="w-8 h-8 text-primary" />,
+      title: 'AI-Powered Opportunity Matching',
+      description: 'Automated matching against your business profile and knowledge base.',
     },
     {
-      icon: <Target className="w-10 h-10 text-primary" />,
-      title: 'Personalized Alerts',
-      description: 'Get notified about new tenders that match your business profile and interests.',
+      icon: <Sparkles className="w-8 h-8 text-primary" />,
+      title: 'From RFP to 80% Draft in Minutes',
+      description: 'Create proposals using approved content from your knowledge base.',
     },
     {
-      icon: <Briefcase className="w-10 h-10 text-primary" />,
-      title: 'Simplified Bidding',
-      description: 'Our streamlined process makes bid submission faster and more efficient.',
-    },
-    {
-      icon: <Award className="w-10 h-10 text-primary" />,
-      title: 'Track Your Success',
-      description: 'Monitor the status of your bids and analyze your performance over time.',
+      icon: <Lock className="w-8 h-8 text-primary" />,
+      title: 'Vetted Content & Zero-Trust Security',
+      description: 'AES-256 encryption, strict user role control, and full data isolation.',
     },
   ];
 
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline">Why Choose ProAI?</h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-            We provide the tools and insights you need to stay ahead of the competition.
+        <div className="text-center mb-12 max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold font-headline">AI-Powered Winning</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Our AI-First methodology is designed to eliminate manual bottlenecks across your entire bidding lifecycle. Here's how our engine helps your team focus on strategy, not paperwork.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300">
-              <CardHeader>
-                <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit">
+        <div className="relative">
+          <div className="absolute top-1/2 left-0 w-full h-0.5 hidden md:block">
+            <svg width="100%" height="100%" className="overflow-visible">
+              <line x1="16.66%" y1="0" x2="83.33%" y2="0" strokeDasharray="8 8" stroke="hsl(var(--border))" strokeWidth="2"/>
+            </svg>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            {features.map((feature, index) => (
+              <Card key={index} className="text-left shadow-md hover:shadow-xl transition-shadow duration-300 bg-card p-6 border-blue-200 border-2 rounded-2xl">
+                <div className="mb-4">
                   {feature.icon}
                 </div>
-                <CardTitle className="pt-4 font-headline">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">{feature.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+                <CardHeader className="p-0">
+                  <CardTitle className="pt-2 font-bold text-xl">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 pt-2">
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
-}
+};
 
 export default function HomePage() {
   return (
@@ -107,7 +109,7 @@ export default function HomePage() {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <FeaturesSection />
+        <AiPoweredWinningSection />
       </main>
       <Footer />
     </div>
